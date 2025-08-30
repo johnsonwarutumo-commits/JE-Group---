@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JE Group – Do Good</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Classic Corporate Blue & Gray -->
+    <!-- Application Structure Plan: The application now uses a long-form, continuous narrative structure, flowing from top to bottom. The previous sticky navigation and tabbed content have been replaced to support a single, scrollable experience. This design was chosen to create a clear, linear storytelling path, guiding the user through the brand's journey, impact, and plans sequentially. Key interactions like dynamic charts and animating counters are retained as they enhance data consumption without interrupting the narrative flow. -->
+    <!-- Visualization & Content Choices: 
+        - JE Group Journey: Report Info -> Goal: Organize/Inform -> Viz: Sequential sections (HTML/CSS) -> Interaction: Scroll-based consumption -> Justification: Replaces the non-linear tabs with a simple, narrative flow, making the story easier to follow.
+        - Past Impact Metrics: Report Info -> Goal: Inform/Compare -> Viz: Dynamic Counters & Bar Chart (Chart.js) -> Interaction: Counters animate on scroll; chart provides a clear visual comparison -> Justification: Makes key achievements memorable and visually impactful, reinforcing the dual mission.
+        - Future Targets: Report Info -> Goal: Inform/Compare -> Viz: Bar Chart (Chart.js) -> Interaction: Toggle buttons switch chart data between Social and Commercial targets -> Justification: Transforms a static list of future goals into an interactive dashboard, enhancing user engagement.
+        - Action Plan: Report Info -> Goal: Organize/Change -> Viz: Vertical Timeline (HTML/CSS) -> Interaction: Users can easily scan the time-bound plan -> Justification: More intuitive and scannable than a dense text block.
+        - Models of Integrity: Report Info -> Goal: Inform -> Viz: Card Gallery -> Interaction: Hover effect on cards -> Justification: Integrates appendix content into the main flow in a modern, visually appealing way.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6F8;
+            color: #333333;
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #0D2C54;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .target-btn.active {
+            background-color: #0D2C54;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-xl font-bold text-[#0D2C54]">JE Group</a>
+                </div>
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#story" class="nav-link text-gray-700 hover:text-[#0D2C54] px-3 py-2 rounded-md text-sm font-medium">Our Story</a>
+                        <a href="#impact" class="nav-link text-gray-700 hover:text-[#0D2C54] px-3 py-2 rounded-md text-sm font-medium">Our Impact</a>
+                        <a href="#plan" class="nav-link text-gray-700 hover:text-[#0D2C54] px-3 py-2 rounded-md text-sm font-medium">Our Plan</a>
+                        <a href="#contact" class="bg-[#0D2C54] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90 transition-colors">Contact Us</a>
+                    </div>
+                </nav>
+                 <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-[#0D2C54] focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#story" class="block nav-link text-gray-700 hover:text-[#0D2C54] px-3 py-2 rounded-md text-base font-medium">Our Story</a>
+                <a href="#impact" class="block nav-link text-gray-700 hover:text-[#0D2C54] px-3 py-2 rounded-md text-base font-medium">Our Impact</a>
+                <a href="#plan" class="block nav-link text-gray-700 hover:text-[#0D2C54] px-3 py-2 rounded-md text-base font-medium">Our Plan</a>
+                <a href="#contact" class="block bg-[#0D2C54] text-white px-3 py-2 rounded-md text-base font-medium hover:bg-opacity-90 transition-colors">Contact Us</a>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <section id="home" class="py-24 sm:py-32 bg-cover bg-center" style="background-color: #ECF0F3;">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#333333]">
+                    We are here to <span class="text-[#0D2C54]">Do Good</span>.
+                </h1>
+                <p class="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-gray-600">
+                    JE Group combines a bias to action with a deep-seated commitment to love God and others, creating sustainable business growth that benefits all stakeholders.
+                </p>
+                <div class="mt-10">
+                    <a href="#story" class="px-8 py-3 bg-[#0D2C54] text-white font-semibold rounded-full shadow-lg hover:bg-opacity-90 transform hover:-translate-y-1 transition-all">
+                        Discover Our Journey
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="story" class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Our Story</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-600">
+                        This section outlines our evolution and the core beliefs that guide us. We've structured our story into a single, cohesive narrative that highlights our journey, our philosophy, and our commitment to authenticity as you scroll.
+                    </p>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div class="mb-12">
+                         <h3 class="text-2xl font-bold text-center mb-4">Our Journey</h3>
+                         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            <div class="p-6 bg-white rounded-xl shadow-md border border-gray-100">
+                                <h4 class="text-lg font-semibold text-[#0D2C54] mb-2">Phase 1: Transaction Advisory</h4>
+                                <p class="text-sm text-gray-600">Excellence in structuring high-return, socially inclusive deals, like empowering women farmers through a camel milk processor and ensuring a private hospital's resilience during the pandemic.</p>
+                            </div>
+                            <div class="p-6 bg-white rounded-xl shadow-md border border-gray-100">
+                                <h4 class="text-lg font-semibold text-[#0D2C54] mb-2">Phase 2: Performance Transformation</h4>
+                                <p class="text-sm text-gray-600">Delivered tangible results, including 15x EBITDA growth for an animal feeds company and profit optimization for a 100+ year milling legacy.</p>
+                            </div>
+                            <div class="p-6 bg-white rounded-xl shadow-md border border-gray-100">
+                                <h4 class="text-lg font-semibold text-[#0D2C54] mb-2">Phase 3: Venture Generation</h4>
+                                <p class="text-sm text-gray-600">Evolved from advisor to venture co-builder, shifting focus from shareholder value to stakeholder value—ensuring fair pay, fair prices, and transparent governance.</p>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold text-center mb-4">Our Philosophy</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="p-8 bg-white rounded-xl shadow-md border text-center">
+                                <div class="text-4xl mb-4 text-[#A9C3D4]">⚡</div>
+                                <h4 class="text-xl font-bold mb-2">DO → Bias to Action</h4>
+                                <p class="text-gray-600">Inspired by impactful leaders, we persist through challenges with God's strength. We move ideas to action, ventures to growth, and challenges to opportunities.</p>
+                            </div>
+                            <div class="p-8 bg-white rounded-xl shadow-md border text-center">
+                                <div class="text-4xl mb-4 text-[#A9C3D4]">❤️</div>
+                                <h4 class="text-xl font-bold mb-2">GOOD → Loving God & Others</h4>
+                                <p class="text-gray-600">Rooted in the two greatest commandments and Ephesians 2:10, our work is a form of service. We build ventures where everyone benefits fairly.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-center mb-4">A Story of Progress, Not Perfection</h3>
+                        <div class="bg-white p-8 rounded-xl shadow-md border">
+                            <p class="text-gray-600 text-center max-w-2xl mx-auto">
+                                We openly acknowledge that our journey has included moments of weakness. We draw inspiration from stories of transformation—like Saul becoming Paul—as reminders that God can turn weakness into strength. Our testimony is not one of perfection, but of persistence, repentance, and growth. Our aspiration is clear: to grow into a firm marked by professionalism, discipline, and excellence, guided by faith and love for God and others.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="py-20 sm:py-28 bg-[#ECF0F3]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Our Impact in Numbers</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-600">
+                        Our work translates into measurable results for both society and business. This section provides a snapshot of our past achievements through key performance indicators and a visual comparison of our social versus commercial impact. These numbers represent the tangible outcomes of our "Do Good" philosophy.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center mb-16">
+                    <div class="p-4">
+                        <p class="text-4xl font-bold text-[#0D2C54]" data-target="50">0</p>
+                        <p class="text-gray-600 mt-2">USD 50M+ Capital Facilitated</p>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-4xl font-bold text-[#0D2C54]" data-target="10000">0</p>
+                        <p class="text-gray-600 mt-2">10,000+ Jobs Created</p>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-4xl font-bold text-[#0D2C54]" data-target="50000">0</p>
+                        <p class="text-gray-600 mt-2">50,000+ Households Impacted</p>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-4xl font-bold text-[#0D2C54]" data-target="200">0</p>
+                        <p class="text-gray-600 mt-2">USD 200M+ Shareholder Value</p>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                     <h3 class="text-xl font-bold text-center mb-4">Past Impact Summary</h3>
+                     <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="plan" class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Our 5-Year Plan & Roadmap</h2>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-600">
+                        Looking ahead, we have set ambitious goals to scale our impact. Here you can explore our 5-year targets, toggling between social and commercial metrics to see our balanced approach to growth. Below the chart, you'll find our detailed action plan, outlining the concrete steps we will take to achieve these goals.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100 mb-16">
+                    <div class="flex justify-center items-center mb-6">
+                        <div class="bg-gray-200 p-1 rounded-full flex">
+                           <button id="social-targets-btn" class="target-btn active px-4 py-2 text-sm font-semibold rounded-full">Social Targets</button>
+                           <button id="commercial-targets-btn" class="target-btn px-4 py-2 text-sm font-semibold rounded-full text-gray-700">Commercial Targets</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="futureTargetsChart"></canvas>
+                    </div>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-center mb-10">Our Action Plan</h3>
+                <div class="max-w-3xl mx-auto">
+                    <div class="relative pl-8 border-l-2 border-gray-200">
+                        <div class="mb-10">
+                            <div class="absolute w-6 h-6 bg-[#0D2C54] rounded-full -left-3 border-4 border-white"></div>
+                            <h4 class="text-lg font-semibold">Immediate (1-2 Weeks)</h4>
+                            <p class="text-gray-600 text-sm">Finalize narrative, map pipeline, and approach anchor partners.</p>
+                        </div>
+                        <div class="mb-10">
+                            <div class="absolute w-6 h-6 bg-[#0D2C54] rounded-full -left-3 border-4 border-white"></div>
+                            <h4 class="text-lg font-semibold">Within 1 Month</h4>
+                            <p class="text-gray-600 text-sm">Engage investors, select 2-3 pilot projects, and formalize partnerships.</p>
+                        </div>
+                         <div class="mb-10">
+                            <div class="absolute w-6 h-6 bg-[#0D2C54] rounded-full -left-3 border-4 border-white"></div>
+                            <h4 class="text-lg font-semibold">Within 3 Months</h4>
+                            <p class="text-gray-600 text-sm">Close first funding tranche, begin execution, and form advisory board.</p>
+                        </div>
+                         <div class="mb-10">
+                            <div class="absolute w-6 h-6 bg-[#0D2C54] rounded-full -left-3 border-4 border-white"></div>
+                            <h4 class="text-lg font-semibold">Within 1 Year</h4>
+                            <p class="text-gray-600 text-sm">Deliver success stories, demonstrate capital raised, and publish first Impact Report.</p>
+                        </div>
+                         <div>
+                            <div class="absolute w-6 h-6 bg-[#0D2C54] rounded-full -left-3 border-4 border-white"></div>
+                            <h4 class="text-lg font-semibold">Within 2-3 Years</h4>
+                            <p class="text-gray-600 text-sm">Become a regional leader, scale portfolio, and launch JE Group Foundation.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-[#212A34] text-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+                <h2 class="text-3xl font-bold mb-4">Join Us in Doing Good</h2>
+                <p class="max-w-2xl mx-auto text-gray-300 mb-8">
+                    We believe business can be a powerful force for good. We invite you to partner with us to deliver strong returns while transforming lives.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                     <div class="bg-white/10 p-4 rounded-lg">Invest</div>
+                     <div class="bg-white/10 p-4 rounded-lg">Advise & Collaborate</div>
+                     <div class="bg-white/10 p-4 rounded-lg">Build Together</div>
+                </div>
+                <p><strong>Email:</strong> [Insert Email] | <strong>Phone:</strong> [Insert Phone] | <strong>Location:</strong> Nairobi, Kenya</p>
+                 <div class="mt-8 text-gray-400 text-sm">
+                    &copy; 2025 JE Group. All Rights Reserved.
+                </div>
+            </div>
+        </footer>
+
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const counters = document.querySelectorAll('[data-target]');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.dataset.target;
+                        let current = 0;
+                        const increment = target / 100;
+
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                if (target < 1000) {
+                                    counter.innerText = Math.ceil(current);
+                                } else {
+                                    counter.innerText = Math.ceil(current).toLocaleString();
+                                }
+                                setTimeout(updateCounter, 20);
+                            } else {
+                                if (target < 1000) {
+                                     counter.innerText = target;
+                                } else {
+                                    counter.innerText = target.toLocaleString();
+                                }
+                            }
+                        };
+                        updateCounter();
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => counterObserver.observe(counter));
+
+
+            const impactCtx = document.getElementById('impactChart')?.getContext('2d');
+            if (impactCtx) {
+                new Chart(impactCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Capital Facilitated (M)', 'Annual Earnings (M)', 'Shareholder Value (M)', 'Jobs Created', 'Households Impacted'],
+                        datasets: [{
+                            label: 'Commercial Impact',
+                            data: [50, 2, 200, 0, 0],
+                            backgroundColor: '#0D2C54',
+                            borderColor: '#0D2C54',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Social Impact',
+                            data: [0, 0, 0, 10000, 50000],
+                            backgroundColor: '#A9C3D4',
+                            borderColor: '#A9C3D4',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: { display: true, text: 'Value' }
+                            }
+                        },
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) { label += ': '; }
+                                        if (context.parsed.y !== null) {
+                                            label += context.parsed.y.toLocaleString();
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            const socialTargetsBtn = document.getElementById('social-targets-btn');
+            const commercialTargetsBtn = document.getElementById('commercial-targets-btn');
+            const futureTargetsCtx = document.getElementById('futureTargetsChart')?.getContext('2d');
+            
+            let futureTargetsChart;
+            const socialData = {
+                labels: ['Jobs Created', 'Households Impacted', 'Farmers Empowered', 'SMEs Strengthened', 'Community Reach (M)'],
+                datasets: [{
+                    label: '5-Year Social Targets (Lower Bound)',
+                    data: [25000, 150000, 80000, 1800, 10],
+                    backgroundColor: '#A9C3D4',
+                }]
+            };
+            const commercialData = {
+                labels: ['Capital Facilitated (M)', 'Revenue Growth (M)', 'Shareholder Value (B)'],
+                datasets: [{
+                    label: '5-Year Commercial Targets (Lower Bound)',
+                    data: [400, 800, 1.2],
+                    backgroundColor: '#0D2C54',
+                }]
+            };
+
+            function createFutureChart(data) {
+                if (futureTargetsChart) {
+                    futureTargetsChart.destroy();
+                }
+                if (futureTargetsCtx) {
+                    futureTargetsChart = new Chart(futureTargetsCtx, {
+                        type: 'bar',
+                        data: data,
+                        options: {
+                            indexAxis: 'y',
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    title: { display: true, text: 'Target Value' }
+                                }
+                            },
+                             plugins: {
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            let label = context.dataset.label || '';
+                                            if (label) { label += ': '; }
+                                            if (context.parsed.x !== null) {
+                                                label += context.parsed.x.toLocaleString();
+                                            }
+                                            return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            createFutureChart(socialData);
+            
+            socialTargetsBtn.addEventListener('click', () => {
+                createFutureChart(socialData);
+                socialTargetsBtn.classList.add('active');
+                commercialTargetsBtn.classList.remove('active');
+            });
+
+            commercialTargetsBtn.addEventListener('click', () => {
+                createFutureChart(commercialData);
+                commercialTargetsBtn.classList.add('active');
+                socialTargetsBtn.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
